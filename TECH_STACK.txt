@@ -1,0 +1,123 @@
+================================================================================
+                        GigaByte POS — Tech Stack
+================================================================================
+  Project: CashFlow POS (Point of Sale System)
+  Version: 1.0.0
+  Updated: 2026-03-10
+================================================================================
+
+
+1. CORE FRAMEWORK
+─────────────────
+  • React 18.3.1            — UI library (component-based SPA)
+  • React DOM 18.3.1        — DOM rendering for React
+  • Vite 5.3.4              — Build tool & dev server (HMR, fast bundling)
+
+
+2. ROUTING
+──────────
+  • React Router DOM 6.26   — Client-side routing & navigation guards
+
+
+3. STATE MANAGEMENT
+───────────────────
+  • Zustand 4.5.4           — Lightweight global state management
+                              (Auth store, Theme store, UI store, Users store)
+
+
+4. STYLING & UI
+───────────────
+  • Tailwind CSS 3.4.7      — Utility-first CSS framework
+  • PostCSS 8.4.40          — CSS transformations pipeline
+  • Autoprefixer 10.4.19    — Automatic vendor prefixes
+  • clsx 2.1.1              — Conditional CSS class joining
+  • tailwind-merge 2.4.0    — Intelligent Tailwind class merging
+
+
+5. UI COMPONENTS & ICONS
+────────────────────────
+  • Heroicons React 2.1.5   — SVG icon library (Outline & Solid variants)
+  • Headless UI React 2.1.2 — Unstyled, accessible UI components
+
+
+6. INTERNATIONALIZATION (i18n)
+──────────────────────────────
+  • i18next 23.12.2         — Internationalization framework
+  • react-i18next 15.0.0    — React bindings for i18next
+                              Languages: Arabic (ar), English (en)
+                              RTL/LTR support with dynamic switching
+
+
+7. CHARTS & DATA VISUALIZATION
+───────────────────────────────
+  • Chart.js 4.4.3          — Charting library (sales analytics)
+  • react-chartjs-2 5.2.0   — React wrapper for Chart.js
+
+
+8. DATA FETCHING
+────────────────
+  • TanStack React Query 5.51 — Server state management, caching & sync
+
+
+9. BACKEND / DATABASE (Future Enhancement)
+───────────────────────────────
+
+
+10. CODE QUALITY & LINTING
+──────────────────────────
+  • ESLint 8.57              — JavaScript/JSX linting
+  • eslint-plugin-react      — React-specific lint rules
+  • eslint-plugin-react-hooks — Hooks rules enforcement
+  • eslint-plugin-react-refresh — Fast Refresh compatibility checks
+
+
+11. DEVELOPMENT TOOLS
+─────────────────────
+  • @vitejs/plugin-react 4.3 — Vite plugin for React (JSX, Fast Refresh)
+  • @types/react 18.3        — TypeScript type definitions (IDE support)
+  • @types/react-dom 18.3    — TypeScript type definitions (IDE support)
+
+
+12. BROWSER APIs USED
+─────────────────────
+  • localStorage             — Persisting settings, printers, user prefs
+  • window.print()           — Invoice printing
+  • Web Serial API (planned) — USB printer communication
+  • Web USB API (planned)    — Direct USB device access
+
+
+13. FONTS
+─────────
+  • Tajawal                  — Arabic UI font (Google Fonts)
+  • Inter                    — English UI font (Google Fonts)
+
+
+================================================================================
+                           Architecture Overview
+================================================================================
+
+  ┌─────────────────────────────────────────────────────────┐
+  │                      Vite Dev Server                    │
+  ├─────────────────────────────────────────────────────────┤
+  │                                                         │
+  │   React 18  ──►  React Router  ──►  Page Components     │
+  │       │                                    │            │
+  │       ▼                                    ▼            │
+  │   Zustand Stores                  Tailwind CSS + clsx   │
+  │   (Auth, Theme, UI, Users)        (Responsive, RTL)     │
+  │       │                                    │            │
+  │       ▼                                    ▼            │
+  │   i18next (AR/EN)                 Heroicons + Headless   │
+  │                                   UI Components         │
+  │       │                                                 │
+  │       ▼                                                 │
+  │   Zustand (State)           Chart.js (Analytics)  │
+  │   localStorage (Settings)         React Query (Cache)   │
+  │                                                         │
+  └─────────────────────────────────────────────────────────┘
+
+================================================================================
+  Key Features: POS, Dashboard, Settings, User Management,
+                Invoice Printing, Multi-language (AR/EN), Dark/Light Theme,
+                Custom Printer Management, Transition Animations
+================================================================================
